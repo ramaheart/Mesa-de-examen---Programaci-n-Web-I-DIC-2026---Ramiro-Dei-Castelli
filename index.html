@@ -1,45 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
     <title>Catálogo de Productos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen p-8 font-sans text-gray-800">
-    <header>
-        <form id="formProducto" class="space-y-4"></form>
-        <h1 class="text-3xl font-bold text-center text-blue-700">Catálogo de Productos</h1>
-        <div hidden id="mensajeError">
-            <p><strong>Error de validación</strong></p>
-            <p id="textoError"></p>
-        </div>
-        <div>
-            <label for="Nombre" class="text-sm font-medium mb-1">Nombre:</label>
-            <input type="text" id="Nombre" required>
-        </div>
-        <div>
-            <label for="Precio">Precio:</label>
-            <input type="number" id="Precio" step="0.01" required>
-        </div>
-        <div>
-            <label for="Imagen">Imagen:</label>
-            <input type="url" id="Imagen" required>
-        </div>
+<body class="bg-slate-100 min-h-screen text-slate-800">
 
-        <p id="Error" class="error oculto"></p>
+    <!-- Bloque superior: formulario -->
+    <header class="max-w-md mx-auto px-4 pt-10">
+        <form id="formProducto" class="bg-white rounded-xl shadow p-6 space-y-4">
+            <h1 class="text-2xl font-bold text-center">Agregar producto</h1>
 
-        <button type="submit"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow transition"
-            class="btn-agregar">Agregar producto</button>
+            <div>
+                <label for="nombre" class="block text-sm font-medium mb-1">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Notebook"
+                    class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+                <label for="precio" class="block text-sm font-medium mb-1">Precio</label>
+                <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="1500"
+                    class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+                <label for="imagen" class="block text-sm font-medium mb-1">URL de la imagen</label>
+                <input type="url" id="imagen" name="imagen" placeholder="https://..."
+                    class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <p id="error" class="text-sm text-red-600 hidden"></p>
+
+            <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg py-2 transition">
+                Agregar producto
+            </button>
         </form>
-        </div>
     </header>
-    <main>
-        <div id="grilla" class="grilla"></div>
+
+    <!-- Bloque inferior: grilla de tarjetas -->
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <div id="grilla" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </main>
+
     <script src="index.js"></script>
 </body>
 
